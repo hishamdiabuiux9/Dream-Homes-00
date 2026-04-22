@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASR HOMES | Egypt's Premier Luxury Real Estate Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fdf9f0',
+                            100: '#f9f0db',
+                            200: '#f3e0b6',
+                            300: '#eac984',
+                            400: '#dfb155',
+                            500: '#c9a96e',
+                            600: '#b8944f',
+                            700: '#9a7a3e',
+                            800: '#7d6335',
+                            900: '#66522d',
+                        },
+                        midnight: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            200: '#bcccdc',
+                            300: '#9fb3c8',
+                            400: '#829ab1',
+                            500: '#627d98',
+                            600: '#486581',
+                            700: '#334e68',
+                            800: '#243b53',
+                            900: '#102a43',
+                            950: '#0a192f',
+                        },
+                        sand: {
+                            50: '#faf8f5',
+                            100: '#f5f0e8',
+                            200: '#ebe3d5',
+                            300: '#ddd0ba',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --gold-primary: #c9a96e;
+            --gold-dark: #9a7a3e;
+            --midnight: #0a192f;
+            --sand: #f5f0e8;
+        }
+        
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background-color: #faf8f5;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f0e8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c9a96e;
+            border-radius: 4px;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulse-gold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(201, 169, 110, 0); }
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-scale-in {
+            animation: scaleIn 0.6s ease-out forwards;
+        }
+        
+        .animate-slide-in-right {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        
+        /* Glass Morphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .glass-dark {
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+        }
+        
+        /* Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #c9a96e 0%, #f3e0b6 50%, #c9a96e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+        
+        /* Hero Parallax */
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2075&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Property Card Hover */
+        .property-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .property-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgba(10, 25, 47, 0.25);
+        }
+        .property-card:hover .property-img {
+            transform: scale(1.1);
+        }
+        .property-img {
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Developer Logo Hover */
+        .dev-logo {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: all 0.4s ease;
+        }
+        .dev-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        /* Stage Badge */
+        .stage-badge {
+            position: relative;
+            overflow: hidden;
+        }
+        .stage-badge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .stage-badge:hover::after {
+            left: 100%;
+        }
+        
+        /* Custom Select Styling */
+        .custom-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23c9a96e'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.5em;
+        }
+        
+        /* Map Pin Pulse */
+        .map-pin {
+            animation: pulse-gold 2s infinite;
+        }
+        
+        /* Horizontal Scroll */
+        .horizontal-scroll {
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .horizontal-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Counter Animation */
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Video Background Overlay */
+        .video-overlay {
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.92) 0%, rgba(10, 25, 47, 0.7) 50%, rgba(10, 25, 47, 0.85) 100%);
+        }
+        
+        /* Islamic Pattern Overlay */
+        .islamic-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        
+        /* Tooltip */
+        .tooltip {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .has-tooltip:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Sticky Filter Bar */
+        .sticky-filter {
+            position: sticky;
+            top: 80px;
+            z-index: 40;
+        }
+        
+        /* Comparison Checkbox */
+        .compare-check:checked + div {
+            border-color: #c9a96e;
+            background-color: rgba(201, 169, 110, 0.1);
+        }
+        
+        /* Mortgage Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #c9a96e;
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e0d5c5;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="text-midnight-900">
+
+    <!-- Top Bar -->
+    <div class="bg-midnight-950 text-gold-300 py-2 px-4 text-sm border-b border-gold-800/30">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <span class="flex items-center gap-2"><i class="fas fa-phone-alt text-xs"></i> +20 2 1234 5678</span>
+                <span class="hidden md:flex items-center gap-2"><i class="fas fa-envelope text-xs"></i> concierge@masrhomes.com</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="hover:text-white transition">العربية</button>
+                <span class="text-gold-700">|</span>
+                <button class="text-white font-medium">English</button>
+                <button class="ml-4 bg-gold-600 text-midnight-950 px-4 py-1 rounded-full font-bold hover:bg-gold-500 transition text-xs">
+                    <i class="fas fa-crown mr-1"></i> MASR PREMIER
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gold-500 rounded-lg flex items-center justify-center shadow-lg shadow-gold-500/30">
+                        <i class="fas fa-building text-midnight-950 text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold text-white tracking-wide">MASR</span>
+                        <span class="font-serif text-2xl font-bold text-gold-400 tracking-wide">HOMES</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="text-white/90 hover:text-gold-400 transition font-medium text-sm uppercase tracking-wider">Home</a>
+                    <a href="#developers" class="text-white/90 hover:text-gold-400 transition font-medium text-sm uppercase tracking-wider">Developers</a>
+                    <a href="#projects" class="text-white/90 hover:text-gold-400 transition font-medium text-sm uppercase tracking-wider">Projects</a>
+                    <div class="relative group">
+                        <button class="text-white/90 hover:text-gold-400 transition font-medium text-sm uppercase tracking-wider flex items-center gap-1">
+                            Properties <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-56 glass-dark rounded-xl overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <a href="#" class="block px-6 py-3 text-white/80 hover:text-gold-400 hover:bg-white/5 transition text-sm">Ready to Move</a>
+                            <a href="#" class="block px-6 py-3 text-white/80 hover:text-gold-400 hover:bg-white/5 transition text-sm">Under Construction</a>
+                            <a href="#" class="block px-6 py-3 text-white/80 hover:text-gold-400 hover:bg-white/5 transition text-sm">Red Brick Stage</a>
+                            <a href="#" class="block px-6 py-3 text-white/80 hover:text-gold-400 hover:bg-white/5 transition text-sm">Furnished Units</a>
+                            <a href="#" class="block px-6 py-3 text-white/80 hover:text-gold-400 hover:bg-white/5 transition text-sm">Commercial</a>
+                        </div>
+                    </div>
+                    <a href="#calculator" class="text-white/90 hover:text-gold-400 transition font-medium text-sm uppercase tracking-wider">Mortgage</a>
+                    <a href="#contact" class="text-white/90 hover:text-gold-400 transition font-medium text-sm uppercase tracking-wider">Contact</a>
+                </div>
+
+                <!-- Actions -->
+                <div class="hidden lg:flex items-center gap-4">
+                    <button class="text-white hover:text-gold-400 transition relative">
+                        <i class="far fa-heart text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-gold-500 text-midnight-950 text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold">3</span>
+                    </button>
+                    <button class="text-white hover:text-gold-400 transition relative">
+                        <i class="far fa-bell text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold">5</span>
+                    </button>
+                    <button class="bg-gold-500 text-midnight-950 px-6 py-2.5 rounded-full font-bold hover:bg-gold-400 transition shadow-lg shadow-gold-500/30 flex items-center gap-2">
+                        <i class="fas fa-user"></i> Sign In
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="lg:hidden hidden bg-midnight-950/95 backdrop-blur-xl border-t border-gold-800/30">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#home" class="block text-white py-2 border-b border-gold-800/20">Home</a>
+                <a href="#developers" class="block text-white py-2 border-b border-gold-800/20">Developers</a>
+                <a href="#projects" class="block text-white py-2 border-b border-gold-800/20">Projects</a>
+                <a href="#properties" class="block text-white py-2 border-b border-gold-800/20">Properties</a>
+                <a href="#calculator" class="block text-white py-2 border-b border-gold-800/20">Mortgage Calculator</a>
+                <a href="#contact" class="block text-white py-2">Contact</a>
+                <button class="w-full bg-gold-500 text-midnight-950 py-3 rounded-full font-bold mt-4">Sign In / Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Parallax -->
+        <div class="absolute inset-0 hero-bg"></div>
+        <div class="absolute inset-0 video-overlay"></div>
+        <div class="absolute inset-0 islamic-pattern opacity-30"></div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-32 left-10 w-32 h-32 border border-gold-500/20 rounded-full animate-float opacity-30"></div>
+        <div class="absolute bottom-32 right-20 w-48 h-48 border border-gold-500/20 rounded-full animate-float opacity-20" style="animation-delay: 2s;"></div>
+        
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 max-w-6xl mx-auto pt-20">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-gold-500/30 rounded-full px-6 py-2 mb-8 animate-fade-in-up">
+                <span class="w-2 h-2 bg-gold-400 rounded-full animate-pulse"></span>
+                <span class="text-gold-300 text-sm font-medium tracking-wider uppercase">Egypt's #1 Luxury Property Platform</span>
+            </div>
+            
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight animate-fade-in-up delay-100">
+                Discover <span class="text-gold-gradient italic">Extraordinary</span><br>
+                Living in Egypt
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto font-light animate-fade-in-up delay-200">
+                From Cairo's skyline to the Red Sea shores. Premium properties from 
+                <span class="text-gold-400 font-semibold">50+</span> elite developers.
+            </p>
+
+            <!-- Advanced Search Bar -->
+            <div class="glass rounded-2xl p-4 md:p-6 shadow-2xl max-w-5xl mx-auto animate-fade-in-up delay-300 border border-gold-500/20">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <!-- Location -->
+                    <div class="md:col-span-3 relative">
+                        <label class="block text-xs font-bold text-midnight-500 uppercase mb-1 tracking-wider">Location</label>
+                        <div class="flex items-center bg-sand-100 rounded-xl px-4 py-3 border border-transparent focus-within:border-gold-400 transition">
+                            <i class="fas fa-map-marker-alt text-gold-500 mr-3"></i>
+                            <select id="searchLocation" class="w-full bg-transparent outline-none text-midnight-900 font-medium custom-select cursor-pointer">
+                                <option value="">All Egypt</option>
+                                <option value="new-cairo">New Cairo</option>
+                                <option value="sheikh-zayed">Sheikh Zayed</option>
+                                <option value="6-october">6th of October</option>
+                                <option value="north-coast">North Coast</option>
+                                <option value="red-sea">Red Sea (Hurghada)</option>
+                                <option value="new-capital">New Capital</option>
+                                <option value="maadi">Maadi</option>
+                                <option value="heliopolis">Heliopolis</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Property Type -->
+                    <div class="md:col-span-3 relative">
+                        <label class="block text-xs font-bold text-midnight-500 uppercase mb-1 tracking-wider">Property Type</label>
+                        <div class="flex items-center bg-sand-100 rounded-xl px-4 py-3 border border-transparent focus-within:border-gold-400 transition">
+                            <i class="fas fa-home text-gold-500 mr-3"></i>
+                            <select id="searchType" class="w-full bg-transparent outline-none text-midnight-900 font-medium custom-select cursor-pointer">
+                                <option value="">All Types</option>
+                                <option value="apartment">Apartment</option>
+                                <option value="villa">Villa</option>
+                                <option value="twinhouse">Twin House</option>
+                                <option value="townhouse">Townhouse</option>
+                                <option value="penthouse">Penthouse</option>
+                                <option value="chalet">Chalet</option>
+                                <option value="studio">Studio</option>
+                                <option value="duplex">Duplex</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Construction Stage -->
+                    <div class="md:col-span-3 relative">
+                        <label class="block text-xs font-bold text-midnight-500 uppercase mb-1 tracking-wider">Delivery Stage</label>
+                        <div class="flex items-center bg-sand-100 rounded-xl px-4 py-3 border border-transparent focus-within:border-gold-400 transition">
+                            <i class="fas fa-hard-hat text-gold-500 mr-3"></i>
+                            <select id="searchStage" class="w-full bg-transparent outline-none text-midnight-900 font-medium custom-select cursor-pointer">
+                                <option value="">Any Stage</option>
+                                <option value="ready">Ready to Move</option>
+                                <option value="furnished">Fully Furnished</option>
+                                <option value="semi-finished">Semi-Finished</option>
+                                <option value="red-brick">Red Brick</option>
+                                <option value="shell-core">Shell & Core</option>
+                                <option value="under-construction">Under Construction</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="md:col-span-2 relative">
+                        <label class="block text-xs font-bold text-midnight-500 uppercase mb-1 tracking-wider">Budget (EGP)</label>
+                        <div class="flex items-center bg-sand-100 rounded-xl px-4 py-3 border border-transparent focus-within:border-gold-400 transition">
+                            <i class="fas fa-tag text-gold-500 mr-3"></i>
+                            <select id="searchPrice" class="w-full bg-transparent outline-none text-midnight-900 font-medium custom-select cursor-pointer">
+                                <option value="">Any Price</option>
+                                <option value="0-2000000">Up to 2M</option>
+                                <option value="2000000-5000000">2M - 5M</option>
+                                <option value="5000000-10000000">5M - 10M</option>
+                                <option value="10000000-20000000">10M - 20M</option>
+                                <option value="20000000+">20M+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Search Button -->
+                    <div class="md:col-span-1 flex items-end">
+                        <button onclick="filterProperties()" class="w-full bg-gold-500 hover:bg-gold-600 text-midnight-950 rounded-xl py-3.5 transition shadow-lg shadow-gold-500/30 h-[46px] flex items-center justify-center">
+                            <i class="fas fa-search text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Filters -->
+                <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-gold-500/10">
+                    <button onclick="quickFilter('ready')" class="px-4 py-1.5 rounded-full text-xs font-medium bg-midnight-800 text-white hover:bg-gold-500 hover:text-midnight-950 transition border border-gold-500/20">
+                        <i class="fas fa-check-circle mr-1"></i> Ready Now
+                    </button>
+                    <button onclick="quickFilter('installment')" class="px-4 py-1.5 rounded-full text-xs font-medium bg-midnight-800 text-white hover:bg-gold-500 hover:text-midnight-950 transition border border-gold-500/20">
+                        <i class="fas fa-calendar-alt mr-1"></i> 10-Year Installment
+                    </button>
+                    <button onclick="quickFilter('sea-view')" class="px-4 py-1.5 rounded-full text-xs font-medium bg-midnight-800 text-white hover:bg-gold-500 hover:text-midnight-950 transition border border-gold-500/20">
+                        <i class="fas fa-water mr-1"></i> Sea View
+                    </button>
+                    <button onclick="quickFilter('penthouse')" class="px-4 py-1.5 rounded-full text-xs font-medium bg-midnight-800 text-white hover:bg-gold-500 hover:text-midnight-950 transition border border-gold-500/20">
+                        <i class="fas fa-crown mr-1"></i> Penthouses
+                    </button>
+                    <button onclick="quickFilter('compound')" class="px-4 py-1.5 rounded-full text-xs font-medium bg-midnight-800 text-white hover:bg-gold-500 hover:text-midnight-950 transition border border-gold-500/20">
+                        <i class="fas fa-warehouse mr-1"></i> Gated Compounds
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <div class="w-8 h-12 border-2 border-gold-400 rounded-full flex justify-center pt-2">
+                    <div class="w-1 h-3 bg-gold-400 rounded-full animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="bg-midnight-950 py-8 border-y border-gold-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="animate-fade-in-up">
+                    <div class="text-3xl md:text-4xl font-bold text-gold-400 counter" data-target="50">0</div>
+                    <div class="text-gray-400 text-sm mt-1 uppercase tracking-wider">Premium Developers</div>
+                </div>
+                <div class="animate-fade-in-up delay-100">
+                    <div class="text-3xl md:text-4xl font-bold text-gold-400 counter" data-target="1200">0</div>
+                    <div class="text-gray-400 text-sm mt-1 uppercase tracking-wider">Active Listings</div>
+                </div>
+                <div class="animate-fade-in-up delay-200">
+                    <div class="text-3xl md:text-4xl font-bold text-gold-400 counter" data-target="850">0</div>
+                    <div class="text-gray-400 text-sm mt-1 uppercase tracking-wider">Units Delivered</div>
+                </div>
+                <div class="animate-fade-in-up delay-300">
+                    <div class="text-3xl md:text-4xl font-bold text-gold-400 counter" data-target="2.5">0</div>
+                    <div class="text-gray-400 text-sm mt-1 uppercase tracking-wider">Billion EGP Sold</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Developers -->
+    <section id="developers" class="py-20 bg-sand-50 relative overflow-hidden">
+        <div class="absolute inset-0 islamic-pattern opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-gold-600 font-bold uppercase tracking-widest text-sm mb-2 block">Trusted Partners</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-midnight-950 mb-4">Elite Developers</h2>
+                <p class="text-midnight-600 max-w-2xl mx-auto text-lg">Curated selection of Egypt's most prestigious real estate developers</p>
+            </div>
+
+            <!-- Developer Logos Grid -->
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-8 items-center mb-12">
+                <div class="dev-logo bg-white p-6 rounded-xl shadow-sm flex items-center justify-center h-24 cursor-pointer" onclick="filterByDeveloper('palm-hills')">
+                    <div class="text-center">
+                        <i class="fas fa-mountain text-3xl text-midnight-400 mb-1"></i>
+                        <div class="text-xs font-bold text-midnight-600">Palm Hills</div>
+                    </div>
+                </div>
+                <div class="dev-logo bg-white p-6 rounded-xl shadow-sm flex items-center justify-center h-24 cursor-pointer" onclick="filterByDeveloper('emaar')">
+                    <div class="text-center">
+                        <i class="fas fa-building text-3xl text-midnight-400 mb-1"></i>
+                        <div class="text-xs font-bold text-midnight-600">Emaar Misr</div>
+                    </div>
+                </div>
+                <div class="dev-logo bg-white p-6 rounded-xl shadow-sm flex items-center justify-center h-24 cursor-pointer" onclick="filterByDeveloper('talaat-moustafa')">
+                    <div class="text-center">
+                        <i class="fas fa-landmark text-3xl text-midnight-400 mb-1"></i>
+                        <div class="text-xs font-bold text-midnight-600">Talaat Moustafa</div>
+                    </div>
+                </div>
+                <div class="dev-logo bg-white p-6 rounded-xl shadow-sm flex items-center justify-center h-24 cursor-pointer" onclick="filterByDeveloper('sodic')">
+                    <div class="text-center">
+                        <i class="fas fa-gem text-3xl text-midnight-400 mb-1"></i>
+                        <div class="text-xs font-bold text-midnight-600">SODIC</div>
+                    </div>
+                </div>
+                <div class="dev-logo bg-white p-6 rounded-xl shadow-sm flex items-center justify-center h-24 cursor-pointer" onclick="filterByDeveloper('orrascom')">
+                    <div class="text-center">
+                        <i class="fas fa-city text-3xl text-midnight-400 mb-1"></i>
+                        <div class="text-xs font-bold text-midnight-600">Orascom</div>
+                    </div>
+                </div>
+                <div class="dev-logo bg-white p-6 rounded-xl shadow-sm flex items-center justify-center h-24 cursor-pointer" onclick="filterByDeveloper('marakez')">
+                    <div class="text-center">
+                        <i class="fas fa-store text-3xl text-midnight-400 mb-1"></i>
+                        <div class="text-xs font-bold text-midnight-600">Marakez</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Developers -->
+            <div class="grid grid-cols-4 md:grid-cols-8 gap-4 opacity-60">
+                <div class="dev-logo bg-white/50 p-3 rounded-lg flex items-center justify-center h-16 cursor-pointer">
+                    <span class="text-xs font-bold text-midnight-500">MNHD</span>
+                </div>
+                <div class="dev-logo bg-white/50 p-3 rounded-lg flex items-center justify-center h-16 cursor-pointer">
+                    <span class="text-xs font-bold text-midnight-500">City Edge</span>
+                </div>
+                <div class="dev-logo bg-white/50 p-3 rounded-lg flex items-center justify-center h-16 cursor-pointer">
+                    <span class="text-xs font-bold text-midnight-500">Hyde Park</span>
+                </div>
+                <div class="dev-logo bg-white/50 p-3 rounded-lg flex items-center justify-center h-16 cursor-pointer">
+                    <span class="text-xs font-bold text-midnight-500">Mountain View</span>
+                </div>
+                <div class="dev-logo bg-white/50 p-3 rounded-lg flex items-center justify-center h-16 cursor-pointer">
+                    <span class="text-xs font-bold text-midnight-500">Madinaty</span>
+                </div>
+                <div class="dev-logo bg-white/50 p-3 rounded-lg flex items-center justify-center h-16 cursor-pointer">
+                    <span class="text-xs font-bold text-midnight-500">Al Ahly</span>
+                </div>
+                <div class="dev-logo bg-white/50 p-3 rounded-lg flex items-center justify-center h-16 cursor-pointer">
+                    <span class="text-xs font-bold text-midnight-500">Rooya</span>
+                </div>
+                <div class="dev-logo bg-white/50 p-3 rounded-lg flex items-center justify-center h-16 cursor-pointer">
+                    <span class="text-xs font-bold text-midnight-500 text-center">View All<br>50+</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hot Projects -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-gold-600 font-bold uppercase tracking-widest text-sm mb-2 block">Trending Now</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-midnight-950">Hot Projects</h2>
+                </div>
+                <div class="hidden md:flex gap-2">
+                    <button onclick="scrollProjects('left')" class="w-12 h-12 rounded-full border-2 border-midnight-200 flex items-center justify-center hover:border-gold-500 hover:text-gold-500 transition">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button onclick="scrollProjects('right')" class="w-12 h-12 rounded-full border-2 border-midnight-200 flex items-center justify-center hover:border-gold-500 hover:text-gold-500 transition">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="projectsScroll" class="horizontal-scroll flex gap-6 pb-4">
+                <!-- Project Card 1 -->
+                <div class="min-w-[350px] md:min-w-[400px] bg-sand-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition group cursor-pointer">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Project" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Hot</span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-midnight-950/80 text-gold-400 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-sm">Emaar Misr</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-midnight-950 to-transparent p-6">
+                            <h3 class="text-white font-bold text-xl mb-1">Marassi North Coast</h3>
+                            <p class="text-gold-400 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> Sidi Abdel Rahman</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex gap-4 text-sm text-midnight-600">
+                                <span><i class="fas fa-home text-gold-500 mr-1"></i> Villas & Chalets</span>
+                                <span><i class="fas fa-calendar text-gold-500 mr-1"></i> 2026 Delivery</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-xs text-midnight-500">Starting from</span>
+                                <div class="text-2xl font-bold text-midnight-950">8.5M <span class="text-sm font-normal text-midnight-500">EGP</span></div>
+                            </div>
+                            <button class="bg-gold-500 text-midnight-950 px-6 py-2 rounded-full font-bold hover:bg-gold-600 transition text-sm">
+                                View Units
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="min-w-[350px] md:min-w-[400px] bg-sand-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition group cursor-pointer">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Project" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-gold-500 text-midnight-950 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">New Launch</span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-midnight-950/80 text-gold-400 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-sm">Palm Hills</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-midnight-950 to-transparent p-6">
+                            <h3 class="text-white font-bold text-xl mb-1">Palm Hills New Cairo</h3>
+                            <p class="text-gold-400 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> Extension Road</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex gap-4 text-sm text-midnight-600">
+                                <span><i class="fas fa-building text-gold-500 mr-1"></i> Apartments</span>
+                                <span><i class="fas fa-calendar text-gold-500 mr-1"></i> 2027 Delivery</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-xs text-midnight-500">Starting from</span>
+                                <div class="text-2xl font-bold text-midnight-950">3.2M <span class="text-sm font-normal text-midnight-500">EGP</span></div>
+                            </div>
+                            <button class="bg-gold-500 text-midnight-950 px-6 py-2 rounded-full font-bold hover:bg-gold-600 transition text-sm">
+                                View Units
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="min-w-[350px] md:min-w-[400px] bg-sand-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition group cursor-pointer">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Project" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Ready</span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-midnight-950/80 text-gold-400 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-sm">SODIC</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-midnight-950 to-transparent p-6">
+                            <h3 class="text-white font-bold text-xl mb-1">Eastown New Cairo</h3>
+                            <p class="text-gold-400 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> New Cairo</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex gap-4 text-sm text-midnight-600">
+                                <span><i class="fas fa-store text-gold-500 mr-1"></i> Commercial</span>
+                                <span><i class="fas fa-check-circle text-gold-500 mr-1"></i> Immediate</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-xs text-midnight-500">Starting from</span>
+                                <div class="text-2xl font-bold text-midnight-950">5.8M <span class="text-sm font-normal text-midnight-500">EGP</span></div>
+                            </div>
+                            <button class="bg-gold-500 text-midnight-950 px-6 py-2 rounded-full font-bold hover:bg-gold-600 transition text-sm">
+                                View Units
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 4 -->
+                <div class="min-w-[350px] md:min-w-[400px] bg-sand-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition group cursor-pointer">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Project" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Sea View</span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-midnight-950/80 text-gold-400 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-sm">Mountain View</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-midnight-950 to-transparent p-6">
+                            <h3 class="text-white font-bold text-xl mb-1">Mountain View Ras El Hekma</h3>
+                            <p class="text-gold-400 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> North Coast</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex gap-4 text-sm text-midnight-600">
+                                <span><i class="fas fa-umbrella-beach text-gold-500 mr-1"></i> Beachfront</span>
+                                <span><i class="fas fa-calendar text-gold-500 mr-1"></i> 2028 Delivery</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-xs text-midnight-500">Starting from</span>
+                                <div class="text-2xl font-bold text-midnight-950">12M <span class="text-sm font-normal text-midnight-500">EGP</span></div>
+                            </div>
+                            <button class="bg-gold-500 text-midnight-950 px-6 py-2 rounded-full font-bold hover:bg-gold-600 transition text-sm">
+                                View Units
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Listings -->
+    <section id="properties" class="py-20 bg-sand-50 relative">
+        <div class="absolute inset-0 islamic-pattern opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <span class="text-gold-600 font-bold uppercase tracking-widest text-sm mb-2 block">Curated Selection</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-midnight-950 mb-4">Premium Properties</h2>
+                <p class="text-midnight-600 max-w-2xl mx-auto text-lg">From red brick to fully furnished, find your perfect unit at every stage</p>
+            </div>
+
+            <!-- Sticky Filter Bar -->
+            <div class="sticky-filter glass rounded-xl p-4 mb-8 shadow-lg border border-gold-500/10">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 overflow-x-auto pb-2 md:pb-0">
+                        <button onclick="setPropertyFilter('all')" class="filter-pill active whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition border-2 border-gold-500 bg-gold-500 text-midnight-950" data-filter="all">
+                            All Properties
+                        </button>
+                        <button onclick="setPropertyFilter('ready')" class="filter-pill whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition border-2 border-midnight-200 text-midnight-700 hover:border-gold-500" data-filter="ready">
+                            <i class="fas fa-check-circle mr-1"></i> Ready
+                        </button>
+                        <button onclick="setPropertyFilter('furnished')" class="filter-pill whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition border-2 border-midnight-200 text-midnight-700 hover:border-gold-500" data-filter="furnished">
+                            <i class="fas fa-couch mr-1"></i> Furnished
+                        </button>
+                        <button onclick="setPropertyFilter('red-brick')" class="filter-pill whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition border-2 border-midnight-200 text-midnight-700 hover:border-gold-500" data-filter="red-brick">
+                            <i class="fas fa-cube mr-1"></i> Red Brick
+                        </button>
+                        <button onclick="setPropertyFilter('semi-finished')" class="filter-pill whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition border-2 border-midnight-200 text-midnight-700 hover:border-gold-500" data-filter="semi-finished">
+                            <i class="fas fa-tools mr-1"></i> Semi-Finished
+                        </button>
+                        <button onclick="setPropertyFilter('under-construction')" class="filter-pill whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition border-2 border-midnight-200 text-midnight-700 hover:border-gold-500" data-filter="under-construction">
+                            <i class="fas fa-hard-hat mr-1"></i> Under Construction
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <select class="custom-select bg-white border border-midnight-200 rounded-lg px-4 py-2 text-sm outline-none focus:border-gold-500">
+                            <option>Sort: Featured</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Newest First</option>
+                            <option>Delivery Date</option>
+                        </select>
+                        <div class="flex bg-white rounded-lg border border-midnight-200 overflow-hidden">
+                            <button class="p-2 bg-gold-500 text-midnight-950"><i class="fas fa-th-large"></i></button>
+                            <button class="p-2 text-midnight-500 hover:text-midnight-900"><i class="fas fa-list"></i></button>
+                            <button class="p-2 text-midnight-500 hover:text-midnight-900"><i class="fas fa-map"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Properties Grid -->
+            <div id="propertiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Properties injected by JavaScript -->
+            </div>
+
+            <!-- Load More -->
+            <div class="text-center mt-12">
+                <button onclick="loadMore()" class="bg-white border-2 border-gold-500 text-midnight-950 px-10 py-4 rounded-full font-bold hover:bg-gold-500 transition shadow-lg inline-flex items-center gap-3">
+                    <span>Load More Properties</span>
+                    <i class="fas fa-spinner" id="loadSpinner"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Construction Stage Guide -->
+    <section class="py-20 bg-midnight-950 text-white relative overflow-hidden">
+        <div class="absolute inset-0 islamic-pattern opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-gold-400 font-bold uppercase tracking-widest text-sm mb-2 block">Understanding Delivery</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Construction Stages</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Egypt's unique property delivery system explained</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Red Brick -->
+                <div class="bg-midnight-900/50 border border-gold-500/20 rounded-2xl p-8 hover:border-gold-500/50 transition group">
+                    <div class="w-16 h-16 bg-red-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-cube text-red-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-red-400">Red Brick</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Structural completion with bare brick walls. No finishes, electrics, or plumbing. Best for custom interior design.</p>
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-gold-400 font-bold">Save 15-20%</span>
+                        <span class="text-gray-500">~12-18 months</span>
+                    </div>
+                </div>
+
+                <!-- Semi-Finished -->
+                <div class="bg-midnight-900/50 border border-gold-500/20 rounded-2xl p-8 hover:border-gold-500/50 transition group">
+                    <div class="w-16 h-16 bg-yellow-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-tools text-yellow-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-yellow-400">Semi-Finished</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Walls plastered, basic electrics and plumbing installed. Flooring and final finishes left for buyer customization.</p>
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-gold-400 font-bold">Save 8-12%</span>
+                        <span class="text-gray-500">~6-12 months</span>
+                    </div>
+                </div>
+
+                <!-- Fully Finished -->
+                <div class="bg-midnight-900/50 border border-gold-500/20 rounded-2xl p-8 hover:border-gold-500/50 transition group">
+                    <div class="w-16 h-16 bg-blue-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-paint-roller text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-blue-400">Fully Finished</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Complete with flooring, painted walls, kitchen cabinets, and bathrooms. Ready for furniture and immediate occupancy.</p>
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-gold-400 font-bold">Standard Price</span>
+                        <span class="text-gray-500">~3-6 months</span>
+                    </div>
+                </div>
+
+                <!-- Furnished -->
+                <div class="bg-midnight-900/50 border border-gold-500/20 rounded-2xl p-8 hover:border-gold-500/50 transition group">
+                    <div class="w-16 h-16 bg-green-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-couch text-green-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-green-400">Fully Furnished</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Turnkey solution with designer furniture, appliances, and decor. Move in immediately with just your suitcase.</p>
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-gold-400 font-bold">Premium +25%</span>
+                        <span class="text-gray-500">Immediate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mortgage Calculator -->
+    <section id="calculator" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-gold-600 font-bold uppercase tracking-widest text-sm mb-2 block">Financial Planning</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-midnight-950 mb-6">Mortgage Calculator</h2>
+                    <p class="text-midnight-600 text-lg mb-8 leading-relaxed">
+                        Plan your investment with Egypt's leading banks. Calculate monthly installments for up to 20 years with competitive interest rates starting from 11%.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-sand-50 rounded-xl p-6 border border-gold-500/10">
+                            <div class="flex justify-between mb-2">
+                                <label class="font-bold text-midnight-900">Property Price (EGP)</label>
+                                <span class="text-gold-600 font-bold" id="priceDisplay">5,000,000</span>
+                            </div>
+                            <input type="range" id="priceRange" min="1000000" max="50000000" step="100000" value="5000000" class="w-full" oninput="updateCalculator()">
+                            <div class="flex justify-between text-xs text-midnight-500 mt-1">
+                                <span>1M</span>
+                                <span>50M</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-sand-50 rounded-xl p-6 border border-gold-500/10">
+                            <div class="flex justify-between mb-2">
+                                <label class="font-bold text-midnight-900">Down Payment (%)</label>
+                                <span class="text-gold-600 font-bold" id="downPaymentDisplay">30%</span>
+                            </div>
+                            <input type="range" id="downPaymentRange" min="10" max="50" step="5" value="30" class="w-full" oninput="updateCalculator()">
+                            <div class="flex justify-between text-xs text-midnight-500 mt-1">
+                                <span>10%</span>
+                                <span>50%</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-sand-50 rounded-xl p-6 border border-gold-500/10">
+                            <div class="flex justify-between mb-2">
+                                <label class="font-bold text-midnight-900">Loan Term (Years)</label>
+                                <span class="text-gold-600 font-bold" id="yearsDisplay">15 Years</span>
+                            </div>
+                            <input type="range" id="yearsRange" min="5" max="20" step="1" value="15" class="w-full" oninput="updateCalculator()">
+                            <div class="flex justify-between text-xs text-midnight-500 mt-1">
+                                <span>5</span>
+                                <span>20</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-midnight-950 rounded-3xl p-8 md:p-12 text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-gold-500/10 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-gold-500/5 rounded-full blur-2xl"></div>
+                    
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-bold mb-8 text-gold-400">Payment Summary</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-center pb-4 border-b border-white/10">
+                                <span class="text-gray-400">Property Price</span>
+                                <span class="text-xl font-bold" id="summaryPrice">EGP 5,000,000</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-4 border-b border-white/10">
+                                <span class="text-gray-400">Down Payment</span>
+                                <span class="text-xl font-bold text-gold-400" id="summaryDown">EGP 1,500,000</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-4 border-b border-white/10">
+                                <span class="text-gray-400">Loan Amount</span>
+                                <span class="text-xl font-bold" id="summaryLoan">EGP 3,500,000</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-4 border-b border-white/10">
+                                <span class="text-gray-400">Interest Rate</span>
+                                <span class="text-xl font-bold">11% <span class="text-sm font-normal text-gray-500">(Estimated)</span></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 bg-gold-500/10 rounded-2xl p-6 border border-gold-500/20">
+                            <div class="text-sm text-gold-400 mb-1">Estimated Monthly Payment</div>
+                            <div class="text-4xl font-bold text-gold-400" id="monthlyPayment">EGP 39,750</div>
+                            <div class="text-sm text-gray-400 mt-2">*Subject to bank approval and final terms</div>
+                        </div>
+
+                        <button class="w-full mt-8 bg-gold-500 text-midnight-950 py-4 rounded-xl font-bold hover:bg-gold-400 transition text-lg">
+                            Get Pre-Approved Now
+                        </button>
+
+                        <div class="mt-6 flex justify-center gap-4">
+                            <img src="https://via.placeholder.com/60x30/ffffff/0a192f?text=CIB" alt="Bank" class="h-8 opacity-50 hover:opacity-100 transition">
+                            <img src="https://via.placeholder.com/60x30/ffffff/0a192f?text=QNB" alt="Bank" class="h-8 opacity-50 hover:opacity-100 transition">
+                            <img src="https://via.placeholder.com/60x30/ffffff/0a192f?text=HSBC" alt="Bank" class="h-8 opacity-50 hover:opacity-100 transition">
+                            <img src="https://via.placeholder.com/60x30/ffffff/0a192f?text=Alex" alt="Bank" class="h-8 opacity-50 hover:opacity-100 transition">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why MASR HOMES -->
+    <section class="py-20 bg-sand-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold-600 font-bold uppercase tracking-widest text-sm mb-2 block">The MASR Advantage</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-midnight-950 mb-4">Why Choose Us</h2>
+                <p class="text-midnight-600 max-w-2xl mx-auto text-lg">Beyond property listings, we offer a complete luxury real estate ecosystem</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition border border-gold-500/10 group">
+                    <div class="w-16 h-16 bg-gold-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-midnight-950 transition text-gold-600">
+                        <i class="fas fa-handshake text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-midnight-950">Direct Developer Prices</h3>
+                    <p class="text-midnight-600 leading-relaxed">No middlemen markups. We partner directly with 50+ developers to offer you the best prices and exclusive launch discounts.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition border border-gold-500/10 group">
+                    <div class="w-16 h-16 bg-gold-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-midnight-950 transition text-gold-600">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-midnight-950">Verified & Inspected</h3>
+                    <p class="text-midnight-600 leading-relaxed">Every property is physically inspected by our team. We verify legal documentation, construction quality, and developer track record.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition border border-gold-500/10 group">
+                    <div class="w-16 h-16 bg-gold-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-midnight-950 transition text-gold-600">
+                        <i class="fas fa-percentage text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-midnight-950">Best Installment Plans</h3>
+                    <p class="text-midnight-600 leading-relaxed">Access exclusive payment plans up to 10 years with 0% down payment options from select developers.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition border border-gold-500/10 group">
+                    <div class="w-16 h-16 bg-gold-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-midnight-950 transition text-gold-600">
+                        <i class="fas fa-user-tie text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-midnight-950">Dedicated Concierge</h3>
+                    <p class="text-midnight-600 leading-relaxed">Your personal property advisor handles everything from viewings to contract signing and after-sales support.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition border border-gold-500/10 group">
+                    <div class="w-16 h-16 bg-gold-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-midnight-950 transition text-gold-600">
+                        <i class="fas fa-camera text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-midnight-950">Virtual Tours</h3>
+                    <p class="text-midnight-600 leading-relaxed">360° virtual tours, drone footage, and detailed video walkthroughs of every property from your home abroad.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition border border-gold-500/10 group">
+                    <div class="w-16 h-16 bg-gold-500/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-midnight-950 transition text-gold-600">
+                        <i class="fas fa-file-contract text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-midnight-950">Legal Support</h3>
+                    <p class="text-midnight-600 leading-relaxed">Full legal due diligence, contract review, and title deed registration handled by our in-house legal team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-midnight-950 relative overflow-hidden">
+        <div class="absolute inset-0 islamic-pattern opacity-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-gold-400 font-bold uppercase tracking-widest text-sm mb-2 block">Client Stories</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4">What Our Clients Say</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-midnight-900/50 border border-gold-500/20 rounded-2xl p-8 relative">
+                    <i class="fas fa-quote-right text-4xl text-gold-500/20 absolute top-6 right-6"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-full bg-gold-500/20 flex items-center justify-center">
+                            <span class="text-gold-400 font-bold text-xl">AK</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Ahmed Khaled</h4>
+                            <p class="text-gold-400 text-sm">Investor, UAE</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">"MASR HOMES made buying my New Cairo penthouse seamless while I was in Dubai. The virtual tour was incredibly detailed, and their team handled every legal aspect remotely."</p>
+                    <div class="flex gap-1 mt-4 text-gold-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="bg-midnight-900/50 border border-gold-500/20 rounded-2xl p-8 relative">
+                    <i class="fas fa-quote-right text-4xl text-gold-500/20 absolute top-6 right-6"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-full bg-gold-500/20 flex items-center justify-center">
+                            <span class="text-gold-400 font-bold text-xl">SF</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Sarah Fahmy</h4>
+                            <p class="text-gold-400 text-sm">Homeowner, Cairo</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">"I found my dream villa in Marassi through MASR HOMES. Their price was better than going directly to the developer, and the installment plan was flexible."</p>
+                    <div class="flex gap-1 mt-4 text-gold-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="bg-midnight-900/50 border border-gold-500/20 rounded-2xl p-8 relative">
+                    <i class="fas fa-quote-right text-4xl text-gold-500/20 absolute top-6 right-6"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-full bg-gold-500/20 flex items-center justify-center">
+                            <span class="text-gold-400 font-bold text-xl">MR</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Mohamed Rashid</h4>
+                            <p class="text-gold-400 text-sm">Business Owner, KSA</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">"As a Saudi investor, I needed someone I could trust in Egypt. MASR HOMES delivered transparency, legal security, and an excellent ROI property in the New Capital."</p>
+                    <div class="flex gap-1 mt-4 text-gold-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <span class="text-gold-600 font-bold uppercase tracking-widest text-sm mb-2 block">Get In Touch</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-midnight-950 mb-6">Start Your Journey</h2>
+                    <p class="text-midnight-600 text-lg mb-8 leading-relaxed">
+                        Whether you're looking for a primary residence, vacation home, or investment property, our luxury concierge team is ready to assist you.
+                    </p>
+
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gold-500/10 rounded-xl flex items-center justify-center flex-shrink-0 text-gold-600">
+                                <i class="fas fa-map-marker-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-midnight-950 mb-1">Headquarters</h4>
+                                <p class="text-midnight-600">90 Street, Fifth Settlement, New Cairo, Egypt</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gold-500/10 rounded-xl flex items-center justify-center flex-shrink-0 text-gold-600">
+                                <i class="fas fa-phone-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-midnight-950 mb-1">Phone</h4>
+                                <p class="text-midnight-600">+20 2 1234 5678 (Cairo)<br>+20 100 123 4567 (Hotline)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gold-500/10 rounded-xl flex items-center justify-center flex-shrink-0 text-gold-600">
+                                <i class="fas fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-midnight-950 mb-1">Email</h4>
+                                <p class="text-midnight-600">concierge@masrhomes.com<br>investors@masrhomes.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 bg-midnight-950 text-white rounded-full flex items-center justify-center hover:bg-gold-500 hover:text-midnight-950 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-midnight-950 text-white rounded-full flex items-center justify-center hover:bg-gold-500 hover:text-midnight-950 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-midnight-950 text-white rounded-full flex items-center justify-center hover:bg-gold-500 hover:text-midnight-950 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-midnight-950 text-white rounded-full flex items-center justify-center hover:bg-gold-500 hover:text-midnight-950 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-midnight-950 text-white rounded-full flex items-center justify-center hover:bg-gold-500 hover:text-midnight-950 transition">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-sand-50 rounded-3xl p-8 md:p-10 border border-gold-500/10 shadow-xl">
+                    <form onsubmit="handleContactSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-midnight-900 mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl border border-midnight-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition bg-white" placeholder="Your first name" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-midnight-900 mb-2">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl border border-midnight-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition bg-white" placeholder="Your last name" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-midnight-900 mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-xl border border-midnight-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition bg-white" placeholder="you@example.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-midnight-900 mb-2">Phone Number</label>
+                            <div class="flex">
+                                <select class="px-4 py-3 rounded-l-xl border border-r-0 border-midnight-200 bg-midnight-50 text-midnight-700 font-medium outline-none">
+                                    <option>+20</option>
+                                    <option>+966</option>
+                                    <option>+971</option>
+                                    <option>+965</option>
+                                    <option>+974</option>
+                                </select>
+                                <input type="tel" class="flex-1 px-4 py-3 rounded-r-xl border border-midnight-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition bg-white" placeholder="100 123 4567" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-midnight-900 mb-2">I'm Interested In</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-midnight-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition bg-white custom-select">
+                                <option>Buying a Property</option>
+                                <option>Investment Opportunity</option>
+                                <option>Property Management</option>
+                                <option>Selling My Property</option>
+                                <option>General Inquiry</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-midnight-900 mb-2">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-xl border border-midnight-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition bg-white resize-none" placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gold-500 text-midnight-950 py-4 rounded-xl font-bold hover:bg-gold-600 transition text-lg shadow-lg shadow-gold-500/30 flex items-center justify-center gap-2">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <p class="text-xs text-midnight-500 text-center">By submitting, you agree to our privacy policy. We respect your data.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-midnight-950 text-white pt-20 pb-8 border-t border-gold-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-gold-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-building text-midnight-950 text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl font-bold tracking-wide">MASR</span>
+                            <span class="font-serif text-2xl font-bold text-gold-400 tracking-wide">HOMES</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        Egypt's premier luxury real estate platform, connecting discerning clients with the nation's finest properties and developers.
+                    </p>
+                    <div class="flex gap-3">
+                        <span class="px-3 py-1 bg-gold-500/10 text-gold-400 rounded-full text-xs font-bold border border-gold-500/20">License #1234</span>
+                        <span class="px-3 py-1 bg-gold-500/10 text-gold-400 rounded-full text-xs font-bold border border-gold-500/20">ERA Member</span>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-gold-400">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-gold-400 transition flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i> About Us</a></li>
+                        <li><a href="#" class="hover:text-gold-400 transition flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i> Our Developers</a></li>
+                        <li><a href="#" class="hover:text-gold-400 transition flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i> New Projects</a></li>
+                        <li><a href="#" class="hover:text-gold-400 transition flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i> Ready Units</a></li>
+                        <li><a href="#" class="hover:text-gold-400 transition flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i> Mortgage Calculator</a></li>
+                        <li><a href="#" class="hover:text-gold-400 transition flex items-center gap-2"><i class="fas fa-chevron-right text-xs"></i> Blog & Insights</a></li>
+                    </ul>
+                </div>
+
+                <!-- Popular Areas -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-gold-400">Popular Areas</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-gold-400 transition flex items-center gap-2"><i class="fas fa-map-marker-alt text-xs"></i> New Cairo</a></li>
+                        <li><a href="#" class="hover:text-gold-400 transition flex items-center gap-2"><i class="fas fa-map-marker-alt text-xs"></i> Sheikh Zayed</a></li>
+                        <li><a href="#" class="hover:text-gold-400 transition flex items-center gap-2"><i class="fas fa-map-marker-alt text-xs"></i> North Coast</a></li>
+                        <li><a href="#" class="hover:text-gold-400 transition flex items-center gap-2"><i class="fas fa-map-marker-alt text-xs"></i> New Capital</a></li>
+                        <li><a href="#" class="hover:text-gold-400 transition flex items-center gap-2"><i class="fas fa-map-marker-alt text-xs"></i> 6th of October</a></li>
+                        <li><a href="#" class="hover:text-gold-400 transition flex items-center gap-2"><i class="fas fa-map-marker-alt text-xs"></i> Red Sea</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-gold-400">Stay Updated</h4>
+                    <p class="text-gray-400 mb-4 text-sm">Get exclusive pre-launch offers and market insights.</p>
+                    <div class="flex mb-4">
+                        <input type="email" placeholder="Your email" class="flex-1 bg-midnight-900 border border-gold-800/30 rounded-l-lg px-4 py-3 outline-none focus:border-gold-500 text-white text-sm">
+                        <button class="bg-gold-500 text-midnight-950 px-4 py-3 rounded-r-lg hover:bg-gold-400 transition font-bold">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-4">Download our app for instant notifications</p>
+                    <div class="flex gap-3">
+                        <button class="bg-white/10 hover:bg-white/20 transition rounded-lg px-4 py-2 flex items-center gap-2 text-sm">
+                            <i class="fab fa-apple text-xl"></i>
+                            <div class="text-left">
+                                <div class="text-[10px] text-gray-400">Download on</div>
+                                <div class="font-bold">App Store</div>
+                            </div>
+                        </button>
+                        <button class="bg-white/10 hover:bg-white/20 transition rounded-lg px-4 py-2 flex items-center gap-2 text-sm">
+                            <i class="fab fa-google-play text-xl"></i>
+                            <div class="text-left">
+                                <div class="text-[10px] text-gray-400">Get it on</div>
+                                <div class="font-bold">Google Play</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gold-800/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm"> 2024 MASR HOMES. All rights reserved. Regulated by ERA Egypt.</p>
+                <div class="flex gap-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-gold-400 transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-gold-400 transition">Terms of Service</a>
+                    <a href="#" class="hover:text-gold-400 transition">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Property Detail Modal -->
+    <div id="propertyModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-midnight-950/90 backdrop-blur-sm transition-opacity" onclick="closePropertyModal()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-5xl sm:w-full">
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/201001234567" target="_blank" class="fixed bottom-8 right-8 z-40 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition animate-pulse">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <script>
+        // Comprehensive Property Database - Egyptian Market Focused
+        const properties = [
+            {
+                id: 1,
+                title: "Luxury Penthouse with Nile View",
+                developer: "Emaar Misr",
+                location: "Cairo Festival City, New Cairo",
+                price: 18500000,
+                type: "penthouse",
+                stage: "ready",
+                beds: 4,
+                baths: 3,
+                sqm: 320,
+                image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                featured: true,
+                installment: "10 Years",
+                downPayment: 10,
+                description: "Breathtaking penthouse with panoramic Nile views, private rooftop pool, smart home system, and Italian marble finishes.",
+                amenities: ["Nile View", "Smart Home", "Private Pool", "Gym", "Security 24/7"],
+                delivery: "Immediate",
+                compound: "Cairo Festival City"
+            },
+            {
+                id: 2,
+                title: "Standalone Villa in Hacienda",
+                developer: "Palm Hills",
+                location: "Hacienda Bay, North Coast",
+                price: 45000000,
+                type: "villa",
+                stage: "semi-finished",
+                beds: 6,
+                baths: 5,
+                sqm: 650,
+                image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                featured: true,
+                installment: "8 Years",
+                downPayment: 15,
+                description: "Mediterranean-style beachfront villa with private beach access, landscaped garden, and sea-view terraces.",
+                amenities: ["Beach Access", "Private Garden", "Sea View", "Parking", "Pool"],
+                delivery: "Summer 2025",
+                compound: "Hacienda Bay"
+            },
+            {
+                id: 3,
+                title: "Smart Apartment in Eastown",
+                developer: "SODIC",
+                location: "Eastown, New Cairo",
+                price: 6200000,
+                type: "apartment",
+                stage: "red-brick",
+                beds: 3,
+                baths: 2,
+                sqm: 185,
+                image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                featured: false,
+                installment: "10 Years",
+                downPayment: 5,
+                description: "Red brick unit in SODIC's flagship compound. Corner unit with garden view, perfect for custom finishing.",
+                amenities: ["Garden View", "Corner Unit", "Parking", "Security"],
+                delivery: "2026",
+                compound: "Eastown"
+            },
+            {
+                id: 4,
+                title: "Fully Furnished Studio",
+                developer: "Mountain View",
+                location: "Mountain View iCity, October",
+                price: 2800000,
+                type: "studio",
+                stage: "furnished",
+                beds: 1,
+                baths: 1,
+                sqm: 75,
+                image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                featured: false,
+                installment: "7 Years",
+                downPayment: 10,
+                description: "Turnkey investment studio fully furnished with modern Italian furniture, ready for immediate rental income.",
+                amenities: ["Furnished", "Pool View", "Gym", "Co-working Space"],
+                delivery: "Immediate",
+                compound: "iCity October"
+            },
+            {
+                id: 5,
+                title: "Twin House in Madinaty",
+                developer: "Talaat Moustafa",
+                location: "Madinaty, New Cairo",
+                price: 12500000,
+                type: "twinhouse",
+                stage: "ready",
+                beds: 4,
+                baths: 3,
+                sqm: 280,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                featured: true,
+                installment: "9 Years",
+                downPayment: 10,
+                description: "Spacious twin house in Madinaty's premium district. Landscaped garden, covered parking, and premium finishes.",
+                amenities: ["Garden", "Parking", "Clubhouse", "Schools Nearby"],
+                delivery: "Immediate",
+                compound: "Madinaty"
+            },
+            {
+                id: 6,
+                title: "Chalet in Marassi",
+                developer: "Emaar Misr",
+                location: "Marassi, North Coast",
+                price: 9500000,
+                type: "chalet",
+                stage: "under-construction",
+                beds: 3,
+                baths: 2,
+                sqm: 150,
+                image: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                featured: false,
+                installment: "8 Years",
+                downPayment: 10,
+                description: "Beachfront chalet with direct sea views. Premium location within Marassi's exclusive lagoon area.",
+                amenities: ["Sea View", "Lagoon Access", "Beach Club", "Security"],
+                delivery: "Summer 2026",
+                compound: "Marassi"
+            },
+            {
+                id: 7,
+                title: "Duplex in New Capital",
+                developer: "City Edge",
+                location: "Downtown, New Capital",
+                price: 15000000,
+                type: "duplex",
+                stage: "semi-finished",
+                beds: 4,
+                baths: 3,
+                sqm: 350,
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                featured: true,
+                installment: "10 Years",
+                downPayment: 5,
+                description: "Luxury duplex in the heart of New Capital's downtown. Double-height living room and private elevator.",
+                amenities: ["Downtown View", "Private Elevator", "Parking", "Security"],
+                delivery: "2027",
+                compound: "Downtown New Capital"
+            },
+            {
+                id: 8,
+                title: "Townhouse in Sheikh Zayed",
+                developer: "Al Ahly Sabbour",
+                location: "Green Square, Sheikh Zayed",
+                price: 8900000,
+                type: "townhouse",
+                stage: "red-brick",
+                beds: 3,
+                baths: 3,
+                sqm: 240,
+                image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                featured: false,
+                installment: "9 Years",
+                downPayment: 10,
+                description: "Modern townhouse in Sheikh Zayed's most sought-after compound. Corner unit with extra garden space.",
+                amenities: ["Corner Unit", "Garden", "Pool", "Clubhouse"],
+                delivery: "2026",
+                compound: "Green Square"
+            },
+            {
+                id: 9,
+                title: "Penthouse in New Giza",
+                developer: "MNHD",
+                location: "New Giza, Cairo-Alex Road",
+                price: 22000000,
+                type: "penthouse",
+                stage: "furnished",
+                beds: 5,
+                baths: 4,
+                sqm: 400,
+                image: "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                featured: true,
+                installment: "8 Years",
+                downPayment: 15,
+                description: "Ultra-luxury furnished penthouse with golf course views. Designer furniture by Roche Bobois included.",
+                amenities: ["Golf View", "Furnished", "Private Pool", "Smart Home", "Gym"],
+                delivery: "Immediate",
+                compound: "New Giza"
+            }
+        ];
+
+        let currentPropertyFilter = 'all';
+        let displayedProperties = [...properties];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProperties();
+            setupNavbar();
+            setupCounters();
+            updateCalculator();
+        });
+
+        // Navbar Scroll Effect
+        function setupNavbar() {
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-midnight-950/95', 'backdrop-blur-xl', 'shadow-lg');
+                } else {
+                    navbar.classList.remove('bg-midnight-950/95', 'backdrop-blur-xl', 'shadow-lg');
+                }
+            });
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Render Properties
+        function renderProperties() {
+            const grid = document.getElementById('propertiesGrid');
+            grid.innerHTML = '';
+
+            displayedProperties.forEach((property, index) => {
+                const card = document.createElement('div');
+                card.className = 'property-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gold-500/5 cursor-pointer animate-fade-in-up';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.onclick = () => openPropertyModal(property);
+
+                const stageColors = {
+                    'ready': 'bg-green-500',
+                    'furnished': 'bg-purple-500',
+                    'semi-finished': 'bg-yellow-500',
+                    'red-brick': 'bg-red-500',
+                    'under-construction': 'bg-blue-500',
+                    'shell-core': 'bg-gray-500'
+                };
+
+                const stageLabels = {
+                    'ready': 'Ready',
+                    'furnished': 'Furnished',
+                    'semi-finished': 'Semi-Finished',
+                    'red-brick': 'Red Brick',
+                    'under-construction': 'Under Construction',
+                    'shell-core': 'Shell & Core'
+                };
+
+                const priceFormatted = (property.price / 1000000).toFixed(1) + 'M';
+                const monthlyInstallment = Math.round((property.price * (1 - property.downPayment/100)) / (property.installment.split(' ')[0] * 12) / 1000) + 'K';
+
+                card.innerHTML = `
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="${property.image}" alt="${property.title}" class="property-img w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="${stageColors[property.stage]} text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider stage-badge">
+                                ${stageLabels[property.stage]}
+                            </span>
+                            ${property.featured ? '<span class="bg-gold-500 text-midnight-950 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Featured</span>' : ''}
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <button class="bg-white/90 backdrop-blur-sm p-2.5 rounded-full shadow-md hover:bg-white transition" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                <i class="far fa-heart text-midnight-950 text-lg"></i>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-midnight-950 via-midnight-950/50 to-transparent p-6 pt-20">
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <p class="text-gold-400 text-sm font-medium mb-1">${property.developer}</p>
+                                    <h3 class="text-white font-bold text-xl leading-tight">${property.title}</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-midnight-500 text-sm mb-4">
+                            <i class="fas fa-map-marker-alt text-gold-500 mr-2"></i>
+                            ${property.location}
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-4 mb-4 py-4 border-y border-midnight-100">
+                            <div class="text-center">
+                                <i class="fas fa-bed text-gold-500 mb-1"></i>
+                                <div class="font-bold text-midnight-900">${property.beds}</div>
+                                <div class="text-xs text-midnight-500">Beds</div>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-bath text-gold-500 mb-1"></i>
+                                <div class="font-bold text-midnight-900">${property.baths}</div>
+                                <div class="text-xs text-midnight-500">Baths</div>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-ruler-combined text-gold-500 mb-1"></i>
+                                <div class="font-bold text-midnight-900">${property.sqm}</div>
+                                <div class="text-xs text-midnight-500">SQM</div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex flex-wrap gap-2">
+                                ${property.amenities.slice(0, 2).map(a => `<span class="text-xs bg-sand-100 text-midnight-600 px-2 py-1 rounded-md">${a}</span>`).join('')}
+                                ${property.amenities.length > 2 ? `<span class="text-xs bg-sand-100 text-midnight-600 px-2 py-1 rounded-md">+${property.amenities.length - 2}</span>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center pt-4 border-t border-midnight-100">
+                            <div>
+                                <div class="text-xs text-midnight-500">Total Price</div>
+                                <div class="text-2xl font-bold text-midnight-950">EGP ${priceFormatted}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-midnight-500">Monthly</div>
+                                <div class="text-sm font-bold text-gold-600">~${monthlyInstallment} EGP</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Functions
+        function setPropertyFilter(filter) {
+            currentPropertyFilter = filter;
+            
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.classList.add('bg-gold-500', 'text-midnight-950', 'border-gold-500');
+                    btn.classList.remove('text-midnight-700', 'border-midnight-200');
+                } else {
+                    btn.classList.remove('bg-gold-500', 'text-midnight-950', 'border-gold-500');
+                    btn.classList.add('text-midnight-700', 'border-midnight-200');
+                }
+            });
+
+            if (filter === 'all') {
+                displayedProperties = [...properties];
+            } else {
+                displayedProperties = properties.filter(p => p.stage === filter);
+            }
+            renderProperties();
+        }
+
+        function quickFilter(type) {
+            // Implementation for quick filters
+            alert(`Filtering by: ${type}. This would filter properties in a live environment.`);
+        }
+
+        function filterProperties() {
+            const location = document.getElementById('searchLocation').value;
+            const type = document.getElementById('searchType').value;
+            const stage = document.getElementById('searchStage').value;
+            const price = document.getElementById('searchPrice').value;
+
+            displayedProperties = properties.filter(p => {
+                if (location && !p.location.toLowerCase().includes(location.toLowerCase())) return false;
+                if (type && p.type !== type) return false;
+                if (stage && p.stage !== stage) return false;
+                if (price && price !== 'all') {
+                    const [min, max] = price.split('-').map(v => v.replace('+', ''));
+                    if (max && p.price > parseInt(max)) return false;
+                    if (!max && p.price < parseInt(min)) return false;
+                    if (min && max && (p.price < parseInt(min) || p.price > parseInt(max))) return false;
+                }
+                return true;
+            });
+
+            renderProperties();
+            document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function filterByDeveloper(dev) {
+            alert(`Showing all properties by ${dev}. In production, this would filter the listings.`);
+        }
+
+        // Property Modal
+        function openPropertyModal(property) {
+            const modal = document.getElementById('propertyModal');
+            const content = document.getElementById('modalContent');
+            
+            const priceFormatted = (property.price / 1000000).toFixed(1) + 'M';
+            const stageColors = {
+                'ready': 'bg-green-500',
+                'furnished': 'bg-purple-500',
+                'semi-finished': 'bg-yellow-500',
+                'red-brick': 'bg-red-500',
+                'under-construction': 'bg-blue-500'
+            };
+
+            content.innerHTML = `
+                <div class="relative">
+                    <button onclick="closePropertyModal()" class="absolute top-4 right-4 z-10 bg-white rounded-full p-3 shadow-lg hover:bg-gray-100 transition">
+                        <i class="fas fa-times text-xl text-midnight-950"></i>
+                    </button>
+                    <div class="h-96 overflow-hidden relative">
+                        <img src="${property.image}" alt="${property.title}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-midnight-950/80 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <div class="flex gap-2 mb-3">
+                                <span class="${stageColors[property.stage]} text-white px-3 py-1 rounded-full text-xs font-bold uppercase">${property.stage}</span>
+                                <span class="bg-gold-500 text-midnight-950 px-3 py-1 rounded-full text-xs font-bold uppercase">${property.developer}</span>
+                            </div>
+                            <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">${property.title}</h2>
+                            <p class="text-gold-400 text-lg"><i class="fas fa-map-marker-alt mr-2"></i>${property.location}</p>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-sand-50 rounded-xl p-4 text-center">
+                                <i class="fas fa-bed text-gold-500 text-2xl mb-2"></i>
+                                <div class="text-2xl font-bold text-midnight-950">${property.beds}</div>
+                                <div class="text-sm text-midnight-500">Bedrooms</div>
+                            </div>
+                            <div class="bg-sand-50 rounded-xl p-4 text-center">
+                                <i class="fas fa-bath text-gold-500 text-2xl mb-2"></i>
+                                <div class="text-2xl font-bold text-midnight-950">${property.baths}</div>
+                                <div class="text-sm text-midnight-500">Bathrooms</div>
+                            </div>
+                            <div class="bg-sand-50 rounded-xl p-4 text-center">
+                                <i class="fas fa-ruler-combined text-gold-500 text-2xl mb-2"></i>
+                                <div class="text-2xl font-bold text-midnight-950">${property.sqm}</div>
+                                <div class="text-sm text-midnight-500">Square Meters</div>
+                            </div>
+                            <div class="bg-sand-50 rounded-xl p-4 text-center">
+                                <i class="fas fa-calendar-alt text-gold-500 text-2xl mb-2"></i>
+                                <div class="text-2xl font-bold text-midnight-950">${property.delivery}</div>
+                                <div class="text-sm text-midnight-500">Delivery</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                            <div class="md:col-span-2">
+                                <h3 class="font-bold text-xl mb-4 text-midnight-950">About This Property</h3>
+                                <p class="text-midnight-600 leading-relaxed mb-6">${property.description}</p>
+                                
+                                <h3 class="font-bold text-xl mb-4 text-midnight-950">Amenities</h3>
+                                <div class="flex flex-wrap gap-3">
+                                    ${property.amenities.map(a => `
+                                        <span class="bg-sand-100 text-midnight-700 px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2">
+                                            <i class="fas fa-check-circle text-gold-500"></i> ${a}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            
+                            <div class="bg-midnight-950 rounded-2xl p-6 text-white">
+                                <div class="mb-6">
+                                    <div class="text-sm text-gray-400 mb-1">Total Price</div>
+                                    <div class="text-4xl font-bold text-gold-400">EGP ${priceFormatted}</div>
+                                </div>
+                                
+                                <div class="space-y-4 mb-6">
+                                    <div class="flex justify-between py-3 border-b border-white/10">
+                                        <span class="text-gray-400">Down Payment</span>
+                                        <span class="font-bold">${property.downPayment}%</span>
+                                    </div>
+                                    <div class="flex justify-between py-3 border-b border-white/10">
+                                        <span class="text-gray-400">Installment Plan</span>
+                                        <span class="font-bold">${property.installment}</span>
+                                    </div>
+                                    <div class="flex justify-between py-3 border-b border-white/10">
+                                        <span class="text-gray-400">Compound</span>
+                                        <span class="font-bold">${property.compound}</span>
+                                    </div>
+                                </div>
+
+                                <button class="w-full bg-gold-500 text-midnight-950 py-3 rounded-xl font-bold hover:bg-gold-400 transition mb-3">
+                                    Schedule Viewing
+                                </button>
+                                <button class="w-full border-2 border-gold-500 text-gold-400 py-3 rounded-xl font-bold hover:bg-gold-500 hover:text-midnight-950 transition">
+                                    <i class="fab fa-whatsapp mr-2"></i> WhatsApp Inquiry
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePropertyModal() {
+            document.getElementById('propertyModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Mortgage Calculator
+        function updateCalculator() {
+            const price = parseInt(document.getElementById('priceRange').value);
+            const downPaymentPercent = parseInt(document.getElementById('downPaymentRange').value);
+            const years = parseInt(document.getElementById('yearsRange').value);
+            const rate = 0.11; // 11% annual interest
+
+            const downPayment = price * (downPaymentPercent / 100);
+            const loanAmount = price - downPayment;
+            const monthlyRate = rate / 12;
+            const numPayments = years * 12;
+
+            const monthlyPayment = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / (Math.pow(1 + monthlyRate, numPayments) - 1);
+
+            // Update displays
+            document.getElementById('priceDisplay').textContent = price.toLocaleString();
+            document.getElementById('downPaymentDisplay').textContent = downPaymentPercent + '%';
+            document.getElementById('yearsDisplay').textContent = years + ' Years';
+
+            document.getElementById('summaryPrice').textContent = 'EGP ' + price.toLocaleString();
+            document.getElementById('summaryDown').textContent = 'EGP ' + downPayment.toLocaleString();
+            document.getElementById('summaryLoan').textContent = 'EGP ' + loanAmount.toLocaleString();
+            document.getElementById('monthlyPayment').textContent = 'EGP ' + Math.round(monthlyPayment).toLocaleString();
+        }
+
+        // Counter Animation
+        function setupCounters() {
+            const counters = document.querySelectorAll('.counter');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseFloat(counter.dataset.target);
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                counter.textContent = target + (target < 10 ? 'B+' : '+');
+                                clearInterval(timer);
+                            } else {
+                                counter.textContent = Math.floor(current) + (target < 10 ? '' : '');
+                            }
+                        }, 16);
+                        
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => observer.observe(counter));
+        }
+
+        // Favorite Toggle
+        function toggleFavorite(btn) {
+            const icon = btn.querySelector('i');
+            if (icon.classList.contains('far')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas', 'text-red-500');
+            } else {
+                icon.classList.remove('fas', 'text-red-500');
+                icon.classList.add('far');
+            }
+        }
+
+        // Load More
+        function loadMore() {
+            const spinner = document.getElementById('loadSpinner');
+            spinner.classList.add('fa-spin');
+            setTimeout(() => {
+                spinner.classList.remove('fa-spin');
+                alert('In production, this would load the next page of properties from the API.');
+            }, 1500);
+        }
+
+        // Scroll Projects
+        function scrollProjects(direction) {
+            const container = document.getElementById('projectsScroll');
+            const scrollAmount = 400;
+            container.scrollBy({
+                left: direction === 'left' ? -scrollAmount : scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // Contact Form
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for your inquiry! Our luxury concierge team will contact you within 2 hours.');
+            e.target.reset();
+        }
+
+        // Close modal on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePropertyModal();
+        });
+    </script>
+</body>
+</html>
